@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekisteröidy – Tsekkaaja</title>
+<meta name="description" content="Rekisteröidy Tsekkaajaan tilaajana tai työntekijänä.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5a6270,#a3abb8);--line:light-dark(#e3e6eb,#262c36);--card:light-dark(#f5f6f8,#161b23);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--err:light-dark(#c2170f,#ff6b63)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0 0 .4em;font-weight:800}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button,input,textarea,select{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:8px 16px;font-weight:600}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--ink);text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:50%;border:6px solid var(--red);display:block}
+nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--red)}
+main{padding:clamp(32px,6vw,64px) 0}
+.intro{max-width:40em;margin-bottom:28px}
+.intro h1{font-size:clamp(34px,5vw,48px)}
+.intro p{font-size:18px;color:var(--mute)}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:28px;border:0;padding:0}
+.roles legend{font-weight:800;font-size:20px;margin-bottom:12px;padding:0}
+.rc{position:relative;display:block;background:var(--card);border-radius:16px;padding:20px 20px 20px 24px;border:2px solid transparent;border-top:8px solid var(--c);cursor:pointer;margin:0}
+.rc input{position:absolute;opacity:0;pointer-events:none}
+.rc b{display:block;font-size:22px;margin-bottom:4px}
+.rc span{color:var(--mute)}
+.rc:has(input:checked){border-color:var(--ink);border-top-color:var(--c);background:var(--bg)}
+.rc:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.rc .tick{position:absolute;right:16px;top:16px;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink)}
+.rc:has(input:checked) .tick{background:var(--c);border-color:var(--c);box-shadow:inset 0 0 0 4px var(--bg)}
+form.panel{background:var(--card);border-radius:16px;padding:clamp(16px,3vw,28px);max-width:760px}
+.panel h2{font-size:24px}
+label{display:block;font-weight:600;margin:14px 0 4px}
+label small{font-weight:400;color:var(--mute)}
+input,textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:100px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:12px}
+.check input{width:22px;height:22px;flex:none;margin:1px 0 0}
+.opts{display:flex;flex-wrap:wrap;gap:4px 18px}
+.opts .check{margin-top:6px}
+.err{color:var(--err);font-size:14px;font-weight:600;margin-top:4px;display:none}
+[aria-invalid=true]{border-color:var(--err);border-width:2px}
+[aria-invalid=true]+.err,.err.on{display:block}
+.only[hidden]{display:none}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.note{font-size:14px;color:var(--mute)}
+.done{background:var(--card);border-radius:16px;padding:clamp(20px,3vw,32px);max-width:760px;border-left:8px solid var(--green)}
+.done h2{font-size:28px}
+.done .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.cta a.pri{background:var(--red);border-color:var(--red);color:#fff}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><i></i>Tsekkaaja</a>
+  <nav><a href="index.html#miten">Näin se toimii</a><a href="index.html#kokeile">Kokeile</a><a href="index.html#kohteet">Käyttökohteet</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <div class="intro">
+    <h1>Rekisteröidy Tsekkaajaan</h1>
+    <p>Valitse, tilaatko tarkistuksia vai teetkö niitä. Rekisteröityminen on maksutonta, ja voit lisätä tietoja myöhemmin.</p>
+  </div>
+
+  <form class="panel" id="reg" novalidate>
+    <fieldset class="roles">
+      <legend>Rekisteröidyn</legend>
+      <label class="rc" style="--c:var(--amber)"><input type="radio" name="rooli" value="tilaaja"><span class="tick" aria-hidden="true"></span><b>Tilaajana</b><span>Tarvitsen jonkun käymään paikan päällä ja raportoimaan.</span></label>
+      <label class="rc" style="--c:var(--blue)"><input type="radio" name="rooli" value="tekija"><span class="tick" aria-hidden="true"></span><b>Työntekijänä</b><span>Haluan tehdä tarkistuskeikkoja omalla aikataulullani.</span></label>
+    </fieldset>
+    <div class="err" id="e-rooli">Valitse, rekisteröidytkö tilaajana vai työntekijänä.</div>
+
+    <h2 id="otsikko">Omat tiedot</h2>
+    <div class="row2">
+      <div><label for="nimi">Nimi</label><input id="nimi" name="nimi" autocomplete="name" required><div class="err">Kirjoita nimesi.</div></div>
+      <div><label for="puhelin">Puhelin</label><input id="puhelin" name="puhelin" type="tel" autocomplete="tel" inputmode="tel" required placeholder="040 123 4567"><div class="err">Tarkista puhelinnumero.</div></div>
+    </div>
+    <label for="email">Sähköposti</label><input id="email" name="email" type="email" autocomplete="email" required><div class="err">Tarkista sähköpostiosoite.</div>
+
+    <div class="only" data-for="tilaaja" hidden>
+      <div class="row2">
+        <div><label for="yritys">Yritys tai organisaatio <small>(valinnainen)</small></label><input id="yritys" name="yritys" autocomplete="organization"></div>
+        <div><label for="ytunnus">Y-tunnus <small>(valinnainen)</small></label><input id="ytunnus" name="ytunnus" placeholder="1234567-8"><div class="err">Y-tunnus on muotoa 1234567-8.</div></div>
+      </div>
+      <label for="kohteet">Mitä haluat tarkistuttaa? <small>(valinnainen)</small></label>
+      <select id="kohteet" name="kohteet">
+        <option value="">Valitse</option>
+        <option>Vuokra-autot ja ajoneuvot</option>
+        <option>Mökit ja kakkosasunnot</option>
+        <option>Kiinteistöt ja toimitilat</option>
+        <option>Veneet ja kalusto</option>
+        <option>Jotain muuta</option>
+      </select>
+    </div>
+
+    <div class="only" data-for="tekija" hidden>
+      <div class="row2">
+        <div><label for="paikkakunta">Kotipaikkakunta</label><input id="paikkakunta" name="paikkakunta" autocomplete="address-level2"><div class="err">Kerro paikkakuntasi, niin näytämme lähellä olevat keikat.</div></div>
+        <div><label for="sade">Kuinka kauas voit liikkua?</label>
+          <select id="sade" name="sade"><option>10 km</option><option selected>25 km</option><option>50 km</option><option>100 km</option></select></div>
+      </div>
+      <label>Minulla on <small>(valinnainen)</small></label>
+      <div class="opts">
+        <label class="check"><input type="checkbox" name="kortti"> Ajokortti</label>
+        <label class="check"><input type="checkbox" name="auto"> Auto käytössä</label>
+        <label class="check"><input type="checkbox" name="ytunnus_tekija"> Y-tunnus tai kevytyrittäjyys</label>
+      </div>
+      <label for="esittely">Kerro lyhyesti itsestäsi <small>(valinnainen)</small></label>
+      <textarea id="esittely" name="esittely" placeholder="Esim. kokemus autoista tai kiinteistöistä"></textarea>
+    </div>
+
+    <label class="check"><input type="checkbox" id="ehdot" name="ehdot" required> Hyväksyn palvelun käyttöehdot ja tietojeni käsittelyn rekisteröitymistä varten.</label>
+    <div class="err" id="e-ehdot">Hyväksy ehdot jatkaaksesi.</div>
+
+    <div class="acts"><button class="pri" type="submit">Rekisteröidy</button><span class="note">Tiedot tallentuvat toistaiseksi vain tähän selaimeen.</span></div>
+  </form>
+
+  <section class="done" id="valmis" hidden tabindex="-1" aria-live="polite">
+    <h2 id="v-otsikko">Tervetuloa!</h2>
+    <p id="v-teksti"></p>
+    <div class="cta"><a class="pri" id="v-demo" href="index.html#kokeile">Kokeile demoa</a><a href="#" id="v-uusi">Rekisteröi toinen käyttäjä</a></div>
+  </section>
+</div></main>
+
+<footer><div class="wrap"><span><b style="color:var(--ink)">Tsekkaaja</b> yhdistää tilaajat ja tekijät</span><a href="index.html" style="color:var(--ink)">Etusivulle</a></div></footer>
+
+<script>
+{
+const KEY='tsekkaaja-rekisteroityneet';
+const f=document.getElementById('reg'),$=id=>document.getElementById(id);
+const rooli=()=>(f.querySelector('input[name=rooli]:checked')||{}).value||'';
+
+function showRole(){
+  const r=rooli();
+  f.querySelectorAll('.only').forEach(el=>el.hidden=el.dataset.for!==r);
+  $('otsikko').textContent=r==='tilaaja'?'Tilaajan tiedot':r==='tekija'?'Työntekijän tiedot':'Omat tiedot';
+  $('paikkakunta').required=r==='tekija';
+}
+const pre=new URLSearchParams(location.search).get('rooli');
+if(pre==='tilaaja'||pre==='tekija')f.querySelector(`input[value=${pre}]`).checked=true;
+showRole();
+f.addEventListener('change',e=>{if(e.target.name==='rooli'){$('e-rooli').classList.remove('on');showRole()}if(e.target.id==='ehdot'&&e.target.checked)$('e-ehdot').classList.remove('on')});
+
+const checks={
+  nimi:v=>v.trim().length>=2,
+  email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+  puhelin:v=>/^\+?[\d\s-]{7,}$/.test(v.trim()),
+  paikkakunta:v=>rooli()!=='tekija'||v.trim().length>=2,
+  ytunnus:v=>rooli()!=='tilaaja'||!v.trim()||/^\d{7}-\d$/.test(v.trim())
+};
+function check(el){
+  if(!checks[el.name])return true;
+  const ok=checks[el.name](el.value);
+  el.setAttribute('aria-invalid',!ok);
+  return ok;
+}
+f.addEventListener('blur',e=>{if(checks[e.target.name]&&e.target.value)check(e.target)},true);
+f.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true')check(e.target)});
+
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  let first=null;
+  const r=rooli();
+  if(!r){$('e-rooli').classList.add('on');first=f.querySelector('input[name=rooli]')}
+  for(const n of Object.keys(checks)){const el=f.elements[n];if(!check(el)&&!first)first=el}
+  const ok=$('ehdot').checked;$('e-ehdot').classList.toggle('on',!ok);if(!ok&&!first)first=$('ehdot');
+  if(first){first.focus();return}
+
+  const data=Object.fromEntries(new FormData(f));
+  data.aika=new Date().toISOString();
+  try{const all=JSON.parse(localStorage.getItem(KEY)||'[]');all.push(data);localStorage.setItem(KEY,JSON.stringify(all))}catch(err){}
+
+  const etu=data.nimi.trim().split(/\s+/)[0];
+  $('v-otsikko').textContent=`Tervetuloa, ${etu}!`;
+  $('v-teksti').textContent=r==='tilaaja'
+    ?'Olet rekisteröitynyt tilaajaksi. Voit nyt julkaista ensimmäisen tarkistuskeikkasi ja määritellä sille tarkistuslistan.'
+    :`Olet rekisteröitynyt työntekijäksi. Näytämme sinulle avoimet keikat ${data.sade} säteellä paikkakunnalta ${data.paikkakunta.trim()}.`;
+  $('v-demo').textContent=r==='tilaaja'?'Julkaise ensimmäinen keikka':'Katso avoimet keikat';
+  $('v-demo').href=`index.html?rooli=${r}#kokeile`;
+  f.hidden=true;$('valmis').hidden=false;$('valmis').focus();
+});
+$('v-uusi').addEventListener('click',e=>{e.preventDefault();f.reset();showRole();f.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));$('valmis').hidden=true;f.hidden=false;window.scrollTo(0,0)});
+}
+</script>
+</body>
+</html>

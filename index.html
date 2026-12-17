@@ -35,10 +35,12 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:
 nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
 nav a{color:var(--ink);text-decoration:none;font-weight:600}
 nav a:hover{color:var(--red)}
+nav a.reg{background:var(--red);color:#fff;padding:6px 14px;border-radius:10px}
+nav a.reg:hover{color:#fff;background:#c41e18}
 </style>
 <header><div class="wrap">
   <a class="logo" href="#alku"><i></i>Tsekkaaja</a>
-  <nav><a href="#miten">Näin se toimii</a><a href="#kokeile">Kokeile</a><a href="#kohteet">Käyttökohteet</a></nav>
+  <nav><a href="#miten">Näin se toimii</a><a href="#kokeile">Kokeile</a><a href="#kohteet">Käyttökohteet</a><a class="reg" href="rekisteroidy.html">Rekisteröidy</a></nav>
 </div></header>
 
 <style>
@@ -58,7 +60,7 @@ nav a:hover{color:var(--red)}
   <div>
     <h1>Tarkistuskeikat tehtynä ja raportoituna, ilman että lähdet itse paikalle.</h1>
     <p>Tsekkaaja yhdistää tilaajan, joka tarvitsee jonkun käymään paikan päällä, ja työntekijän, joka haluaa tehdä lyhyitä keikkoja omalla aikataulullaan. Tilaaja kertoo mitä tarkistetaan, tekijä käy tarkistamassa ja raportoi, ja palkkio maksetaan kun raportti on hyväksytty.</p>
-    <div class="cta"><a class="pri" href="#kokeile">Kokeile demoa</a><a href="#miten">Näin se toimii</a></div>
+    <div class="cta"><a class="pri" href="rekisteroidy.html">Rekisteröidy</a><a href="#kokeile">Kokeile demoa</a></div>
   </div>
   <svg class="map" viewBox="0 0 600 310" role="img" aria-label="Keikan reitti: julkaisu, ilmoitus, varaus, tarkistus, raportti ja palkkio">
     <path d="M40 80 H280 L360 160 H540 L470 230 H60" fill="none" stroke="var(--red)" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
@@ -173,8 +175,8 @@ textarea{min-height:120px;resize:vertical}
     <div><b>Veneet ja kalusto</b>Talvisäilytyksen ja työmaiden välitarkistukset.<ul><li>Peitteet paikallaan</li><li>Akun lataus</li><li>Kaluston määrä</li></ul></div>
   </div>
   <div class="two">
-    <div style="--c:var(--amber)"><h3>Tilaajalle</h3><ul><li>Määrittele tarkistuslista kerran, käytä uudelleen</li><li>Raportti kohta kohdalta, poikkeamat korostettuina</li><li>Maksat vasta, kun hyväksyt raportin</li></ul></div>
-    <div style="--c:var(--blue)"><h3>Työntekijälle</h3><ul><li>Valitse keikat omalla aikataulullasi</li><li>Palkkio näkyy etukäteen</li><li>Selkeä lista: tiedät tarkalleen mitä tehdä</li></ul></div>
+    <div style="--c:var(--amber)"><h3>Tilaajalle</h3><ul><li>Määrittele tarkistuslista kerran, käytä uudelleen</li><li>Raportti kohta kohdalta, poikkeamat korostettuina</li><li>Maksat vasta, kun hyväksyt raportin</li></ul><p class="cta" style="margin-top:14px"><a href="rekisteroidy.html?rooli=tilaaja">Rekisteröidy tilaajaksi</a></p></div>
+    <div style="--c:var(--blue)"><h3>Työntekijälle</h3><ul><li>Valitse keikat omalla aikataulullasi</li><li>Palkkio näkyy etukäteen</li><li>Selkeä lista: tiedät tarkalleen mitä tehdä</li></ul><p class="cta" style="margin-top:14px"><a href="rekisteroidy.html?rooli=tekija">Rekisteröidy työntekijäksi</a></p></div>
   </div>
 </div></section>
 
@@ -283,6 +285,7 @@ document.addEventListener('submit',e=>{
 function start(d){
  let stored=null;try{stored=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  S=(d&&d.k)?d:(stored&&stored.k)?stored:seed();
+ const q=new URLSearchParams(location.search).get('rooli');if(q==='tilaaja'||q==='tekija')S.role=q;
  S.open=S.open||{};S.draft=S.draft||{t:'',a:'',w:'',f:'25',i:''};
  render();
 }
