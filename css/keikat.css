@@ -16,6 +16,12 @@
 .k .lisa{margin:8px 0 0;white-space:pre-line}
 .k .acts{margin-top:12px}
 .k .acts button{min-height:40px;font-size:14px;border-width:1px}
+#yllapito{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+#tilaaja[hidden]+#tekija[hidden]+#yllapito{margin-top:0;padding-top:0;border-top:0}
+.st[style*="--c:var(--ink)"]{color:var(--bg)}
+.suodin{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.suodin button{min-height:36px;padding:4px 12px;font-size:14px;border-width:1px;border-radius:999px}
+.suodin button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .empty{color:var(--mute);padding:12px 0}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}
 .toast.on{opacity:1}

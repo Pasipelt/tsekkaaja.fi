@@ -12,6 +12,9 @@ Supabaseen. Ilmainen taso riittää alkuun. Käyttöönotto vie noin 10 minuutti
 1. Vasemmalta **SQL Editor** > **New query**.
 2. Liitä tiedoston [`supabase/schema.sql`](supabase/schema.sql) koko sisältö ja paina **Run**.
 3. Tee sama tiedostolle [`supabase/keikat.sql`](supabase/keikat.sql) (keikat-taulu, sen RLS-säännöt ja oikeudet).
+4. Tee sama tiedostolle [`supabase/yllapito.sql`](supabase/yllapito.sql) ja lisää itsesi ylläpitäjäksi
+   tiedoston alussa olevalla `insert`-komennolla (vaihda oma sähköpostiosoitteesi). Ylläpitäjä näkee
+   Keikat-sivulla kaikki keikat.
 
 ## 3. Kirjautumisen asetukset
 **Authentication** > **URL Configuration**:

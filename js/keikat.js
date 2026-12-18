@@ -43,6 +43,7 @@
     el.innerHTML = data.length ? data.map(k => kortti(k, k.tila === 'avoin'
       ? `<div class="acts"><button type="button" data-peru="${esc(k.id)}">Peru keikka</button></div>` : '')).join('')
       : '<p class="empty">Et ole vielä julkaissut keikkoja. Täytä lomake, niin keikka näkyy työntekijöille.</p>';
+    if (!$('yllapito').hidden) yllapitoNakyma();
   }
 
   function tilaajaNakyma(uid){
@@ -106,9 +107,29 @@
       : '<p class="empty">Avoimia keikkoja ei ole juuri nyt. Katso myöhemmin uudelleen.</p>';
   }
 
+  // --- Ylläpitäjä ---
+  async function yllapitoNakyma(){
+    $('yllapito').hidden = false;
+    const el = $('kaikki'); el.innerHTML = '<p class="empty">Ladataan…</p>';
+    const { data, error } = await sb.from('keikat').select('*').order('luotu', {ascending: false});
+    if (error) { el.innerHTML = `<p class="err on">${esc(virhe(error))}</p>`; return; }
+    let valittu = 'kaikki';
+    const piirra = () => {
+      const maara = t => t === 'kaikki' ? data.length : data.filter(k => k.tila === t).length;
+      $('suodin').innerHTML = ['kaikki', ...Object.keys(ST)].map(t =>
+        `<button type="button" data-tila="${t}" aria-pressed="${t === valittu}">${t === 'kaikki' ? 'Kaikki' : ST[t][0]} (${maara(t)})</button>`).join('');
+      const nakyvat = valittu === 'kaikki' ? data : data.filter(k => k.tila === valittu);
+      el.innerHTML = nakyvat.length ? nakyvat.map(k => kortti(k,
+        `<p class="note" style="margin:8px 0 0">Julkaistu ${new Date(k.luotu).toLocaleString('fi-FI', {day:'numeric', month:'numeric', year:'numeric', hour:'2-digit', minute:'2-digit'})}</p>`)).join('')
+        : '<p class="empty">Ei keikkoja tässä tilassa.</p>';
+    };
+    $('suodin').onclick = e => { const b = e.target.closest('[data-tila]'); if (b) { valittu = b.dataset.tila; piirra(); } };
+    piirra();
+  }
+
   function ulkona(){
     $('alku').textContent = Tili.valmis ? '' : 'Keikat eivät ole vielä käytössä: palvelun tietokantaa ei ole kytketty.';
-    $('ulkona').hidden = !Tili.valmis; $('tilaaja').hidden = true; $('tekija').hidden = true;
+    $('ulkona').hidden = !Tili.valmis; $('tilaaja').hidden = true; $('tekija').hidden = true; $('yllapito').hidden = true;
   }
 
   async function alusta(){
@@ -127,6 +148,9 @@
       $('alku').textContent = 'Tässä ovat tilaajien julkaisemat keikat, joita ei ole vielä varattu.';
       tekijaNakyma();
     }
+    // Ylläpitäjä tunnistetaan tietokannassa; jos yllapito.sql:ää ei ole ajettu, kutsu vain epäonnistuu hiljaa.
+    const { data: admin } = await sb.rpc('on_yllapitaja');
+    if (admin === true) yllapitoNakyma();
   }
   alusta();
 })();
