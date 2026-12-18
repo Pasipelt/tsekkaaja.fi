@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keikat – Tsekkaaja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/lomake.css">
+<link rel="stylesheet" href="css/keikat.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><i></i>Tsekkaaja</a>
+  <nav><a href="index.html#miten">Näin se toimii</a><a href="keikat.html" aria-current="page">Keikat</a><a href="oma-tili.html">Oma tili</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <div class="intro">
+    <h1 id="otsikko">Keikat</h1>
+    <p id="alku">Ladataan…</p>
+  </div>
+
+  <section class="done kapea" id="ulkona" hidden>
+    <h2>Et ole kirjautunut</h2>
+    <p>Kirjaudu sisään nähdäksesi keikat.</p>
+    <div class="cta"><a class="pri" href="kirjaudu.html">Kirjaudu</a><a href="rekisteroidy.html">Rekisteröidy</a></div>
+  </section>
+
+  <!-- Tilaaja: uusi keikka + omat keikat -->
+  <div class="kgrid" id="tilaaja" hidden>
+    <form class="panel" id="uusi" novalidate>
+      <h2>Uusi keikka</h2>
+      <label for="otsikko-k">Mitä tarkistetaan</label>
+      <input id="otsikko-k" name="otsikko" maxlength="200" placeholder="esim. Vuokra-auton palautustarkistus" required><div class="err">Kirjoita vähintään 3 merkkiä.</div>
+      <label for="osoite">Osoite</label>
+      <input id="osoite" name="osoite" maxlength="300" autocomplete="street-address" placeholder="Katu, kaupunki" required><div class="err">Kirjoita osoite.</div>
+      <div class="row2">
+        <div><label for="ajankohta">Ajankohta <small>(valinnainen)</small></label><input id="ajankohta" name="ajankohta" type="datetime-local"><div class="err">Ajankohta ei voi olla menneisyydessä.</div></div>
+        <div><label for="palkkio">Palkkio (€)</label><input id="palkkio" name="palkkio" type="number" min="1" max="10000" step="1" inputmode="numeric" value="25" required><div class="err">Palkkion pitää olla 1–10 000 €.</div></div>
+      </div>
+      <label for="lista">Tarkistuslista <small>(yksi kohta per rivi)</small></label>
+      <textarea id="lista" name="lista" placeholder="Avainten sijainti&#10;Tuulilasinpesuneste&#10;Öljyt" required></textarea><div class="err">Lisää vähintään yksi kohta (enintään 50).</div>
+      <div class="chips" id="valmiit" aria-label="Lisää valmis kohta"></div>
+      <label for="lisatiedot">Lisätiedot tekijälle <small>(valinnainen)</small></label>
+      <textarea id="lisatiedot" name="lisatiedot" maxlength="2000" placeholder="esim. avainboksin koodi kerrotaan varauksen jälkeen"></textarea>
+      <div class="err" id="e-palvelin" role="alert"></div>
+      <div class="acts"><button class="pri" type="submit" id="julkaise">Julkaise keikka</button></div>
+    </form>
+    <section>
+      <h2 class="sub">Omat keikat</h2>
+      <div class="list" id="omat" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <!-- Työntekijä: avoimet keikat -->
+  <section id="tekija" hidden>
+    <p class="note">Keikkojen varaaminen ja raportointi tulevat palveluun pian. Tällä hetkellä näet tarjolla olevat keikat.</p>
+    <div class="list" id="avoimet" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<footer><div class="wrap"><span><b style="color:var(--ink)">Tsekkaaja</b> yhdistää tilaajat ja tekijät</span><a href="index.html" style="color:var(--ink)">Etusivulle</a></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/tili.js"></script>
+<script src="js/keikat.js"></script>
+</body>
+</html>
