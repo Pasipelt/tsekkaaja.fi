@@ -7,69 +7,12 @@
 <meta name="description" content="Rekisteröidy Tsekkaajaan tilaajana tai työntekijänä.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5a6270,#a3abb8);--line:light-dark(#e3e6eb,#262c36);--card:light-dark(#f5f6f8,#161b23);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--err:light-dark(#c2170f,#ff6b63)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.05;margin:0 0 .4em;font-weight:800}
-p{margin:0 0 1em}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-button,input,textarea,select{font:inherit;font-size:16px}
-button{cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:8px 16px;font-weight:600}
-button.pri{background:var(--red);border-color:var(--red);color:#fff}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
-header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--ink);text-decoration:none}
-.logo i{width:26px;height:26px;border-radius:50%;border:6px solid var(--red);display:block}
-nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
-nav a{color:var(--ink);text-decoration:none;font-weight:600}
-nav a:hover{color:var(--red)}
-main{padding:clamp(32px,6vw,64px) 0}
-.intro{max-width:40em;margin-bottom:28px}
-.intro h1{font-size:clamp(34px,5vw,48px)}
-.intro p{font-size:18px;color:var(--mute)}
-.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:28px;border:0;padding:0}
-.roles legend{font-weight:800;font-size:20px;margin-bottom:12px;padding:0}
-.rc{position:relative;display:block;background:var(--card);border-radius:16px;padding:20px 20px 20px 24px;border:2px solid transparent;border-top:8px solid var(--c);cursor:pointer;margin:0}
-.rc input{position:absolute;opacity:0;pointer-events:none}
-.rc b{display:block;font-size:22px;margin-bottom:4px}
-.rc span{color:var(--mute)}
-.rc:has(input:checked){border-color:var(--ink);border-top-color:var(--c);background:var(--bg)}
-.rc:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
-.rc .tick{position:absolute;right:16px;top:16px;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink)}
-.rc:has(input:checked) .tick{background:var(--c);border-color:var(--c);box-shadow:inset 0 0 0 4px var(--bg)}
-form.panel{background:var(--card);border-radius:16px;padding:clamp(16px,3vw,28px);max-width:760px}
-.panel h2{font-size:24px}
-label{display:block;font-weight:600;margin:14px 0 4px}
-label small{font-weight:400;color:var(--mute)}
-input,textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-textarea{min-height:100px;resize:vertical}
-.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
-@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:12px}
-.check input{width:22px;height:22px;flex:none;margin:1px 0 0}
-.opts{display:flex;flex-wrap:wrap;gap:4px 18px}
-.opts .check{margin-top:6px}
-.err{color:var(--err);font-size:14px;font-weight:600;margin-top:4px;display:none}
-[aria-invalid=true]{border-color:var(--err);border-width:2px}
-[aria-invalid=true]+.err,.err.on{display:block}
-.only[hidden]{display:none}
-.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}
-.note{font-size:14px;color:var(--mute)}
-.done{background:var(--card);border-radius:16px;padding:clamp(20px,3vw,32px);max-width:760px;border-left:8px solid var(--green)}
-.done h2{font-size:28px}
-.done .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
-.cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
-.cta a.pri{background:var(--red);border-color:var(--red);color:#fff}
-footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-</style>
+<link rel="stylesheet" href="css/lomake.css">
 </head>
 <body>
 <header><div class="wrap">
   <a class="logo" href="index.html"><i></i>Tsekkaaja</a>
-  <nav><a href="index.html#miten">Näin se toimii</a><a href="index.html#kokeile">Kokeile</a><a href="index.html#kohteet">Käyttökohteet</a></nav>
+  <nav><a href="index.html#miten">Näin se toimii</a><a href="index.html#kokeile">Kokeile</a><a href="index.html#kohteet">Käyttökohteet</a><a href="kirjaudu.html" data-tili>Kirjaudu</a></nav>
 </div></header>
 
 <main><div class="wrap">
@@ -92,6 +35,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <div><label for="puhelin">Puhelin</label><input id="puhelin" name="puhelin" type="tel" autocomplete="tel" inputmode="tel" required placeholder="040 123 4567"><div class="err">Tarkista puhelinnumero.</div></div>
     </div>
     <label for="email">Sähköposti</label><input id="email" name="email" type="email" autocomplete="email" required><div class="err">Tarkista sähköpostiosoite.</div>
+    <div class="row2">
+      <div><label for="salasana">Salasana <small>(vähintään 8 merkkiä)</small></label><input id="salasana" name="salasana" type="password" autocomplete="new-password" minlength="8" required><div class="err">Salasanan pitää olla vähintään 8 merkkiä.</div></div>
+      <div><label for="salasana2">Salasana uudelleen</label><input id="salasana2" name="salasana2" type="password" autocomplete="new-password" required><div class="err">Salasanat eivät täsmää.</div></div>
+    </div>
 
     <div class="only" data-for="tilaaja" hidden>
       <div class="row2">
@@ -128,21 +75,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <label class="check"><input type="checkbox" id="ehdot" name="ehdot" required> Hyväksyn palvelun käyttöehdot ja tietojeni käsittelyn rekisteröitymistä varten.</label>
     <div class="err" id="e-ehdot">Hyväksy ehdot jatkaaksesi.</div>
 
-    <div class="acts"><button class="pri" type="submit">Rekisteröidy</button><span class="note">Tiedot tallentuvat toistaiseksi vain tähän selaimeen.</span></div>
+    <div class="err" id="e-palvelin" role="alert"></div>
+    <div class="acts"><button class="pri" type="submit" id="laheta">Rekisteröidy</button><span class="note">Onko sinulla jo tili? <a href="kirjaudu.html" style="color:var(--ink)">Kirjaudu sisään</a></span></div>
   </form>
 
   <section class="done" id="valmis" hidden tabindex="-1" aria-live="polite">
     <h2 id="v-otsikko">Tervetuloa!</h2>
     <p id="v-teksti"></p>
-    <div class="cta"><a class="pri" id="v-demo" href="index.html#kokeile">Kokeile demoa</a><a href="#" id="v-uusi">Rekisteröi toinen käyttäjä</a></div>
+    <div class="cta"><a class="pri" id="v-demo" href="index.html#kokeile">Kokeile demoa</a><a href="oma-tili.html" id="v-tili">Oma tili</a></div>
   </section>
 </div></main>
 
 <footer><div class="wrap"><span><b style="color:var(--ink)">Tsekkaaja</b> yhdistää tilaajat ja tekijät</span><a href="index.html" style="color:var(--ink)">Etusivulle</a></div></footer>
 
+<script src="js/config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/tili.js"></script>
 <script>
 {
-const KEY='tsekkaaja-rekisteroityneet';
 const f=document.getElementById('reg'),$=id=>document.getElementById(id);
 const rooli=()=>(f.querySelector('input[name=rooli]:checked')||{}).value||'';
 
@@ -162,7 +112,9 @@ const checks={
   email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
   puhelin:v=>/^\+?[\d\s-]{7,}$/.test(v.trim()),
   paikkakunta:v=>rooli()!=='tekija'||v.trim().length>=2,
-  ytunnus:v=>rooli()!=='tilaaja'||!v.trim()||/^\d{7}-\d$/.test(v.trim())
+  ytunnus:v=>rooli()!=='tilaaja'||!v.trim()||/^\d{7}-\d$/.test(v.trim()),
+  salasana:v=>v.length>=8,
+  salasana2:v=>v===f.elements.salasana.value
 };
 function check(el){
   if(!checks[el.name])return true;
@@ -173,29 +125,45 @@ function check(el){
 f.addEventListener('blur',e=>{if(checks[e.target.name]&&e.target.value)check(e.target)},true);
 f.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true')check(e.target)});
 
-f.addEventListener('submit',e=>{
+f.addEventListener('submit',async e=>{
   e.preventDefault();
+  const virhe=$('e-palvelin');virhe.classList.remove('on');virhe.textContent='';
   let first=null;
   const r=rooli();
   if(!r){$('e-rooli').classList.add('on');first=f.querySelector('input[name=rooli]')}
   for(const n of Object.keys(checks)){const el=f.elements[n];if(!check(el)&&!first)first=el}
   const ok=$('ehdot').checked;$('e-ehdot').classList.toggle('on',!ok);if(!ok&&!first)first=$('ehdot');
   if(first){first.focus();return}
+  if(!Tili.valmis){virhe.textContent='Rekisteröityminen ei ole vielä käytössä: palvelun tietokantaa ei ole kytketty. Yritä myöhemmin uudelleen.';virhe.classList.add('on');return}
 
-  const data=Object.fromEntries(new FormData(f));
-  data.aika=new Date().toISOString();
-  try{const all=JSON.parse(localStorage.getItem(KEY)||'[]');all.push(data);localStorage.setItem(KEY,JSON.stringify(all))}catch(err){}
+  const fd=new FormData(f),t=n=>(fd.get(n)||'').toString().trim();
+  const meta={rooli:r,nimi:t('nimi'),puhelin:t('puhelin')};
+  if(r==='tilaaja')Object.assign(meta,{yritys:t('yritys'),ytunnus:t('ytunnus'),kohteet:t('kohteet')});
+  else Object.assign(meta,{paikkakunta:t('paikkakunta'),sade:t('sade'),ajokortti:fd.has('kortti'),auto:fd.has('auto'),ytunnus_tekija:fd.has('ytunnus_tekija'),esittely:t('esittely')});
 
-  const etu=data.nimi.trim().split(/\s+/)[0];
-  $('v-otsikko').textContent=`Tervetuloa, ${etu}!`;
-  $('v-teksti').textContent=r==='tilaaja'
-    ?'Olet rekisteröitynyt tilaajaksi. Voit nyt julkaista ensimmäisen tarkistuskeikkasi ja määritellä sille tarkistuslistan.'
-    :`Olet rekisteröitynyt työntekijäksi. Näytämme sinulle avoimet keikat ${data.sade} säteellä paikkakunnalta ${data.paikkakunta.trim()}.`;
-  $('v-demo').textContent=r==='tilaaja'?'Julkaise ensimmäinen keikka':'Katso avoimet keikat';
+  const btn=$('laheta');btn.disabled=true;btn.textContent='Tallennetaan…';
+  let res;
+  try{
+    res=await Tili.sb.auth.signUp({email:t('email'),password:fd.get('salasana'),
+      options:{data:meta,emailRedirectTo:new URL('oma-tili.html',location.href).href}});
+  }catch(err){res={error:err}}
+  btn.disabled=false;btn.textContent='Rekisteröidy';
+  // Supabase palauttaa jo olemassa olevalle osoitteelle käyttäjän ilman identiteettejä.
+  if(!res.error&&res.data.user&&res.data.user.identities&&res.data.user.identities.length===0)res.error={message:'User already registered'};
+  if(res.error){virhe.textContent=Tili.suomeksi(res.error);virhe.classList.add('on');virhe.scrollIntoView({block:'center'});return}
+
+  const etu=meta.nimi.split(/\s+/)[0];
+  const kirjautunut=!!res.data.session;
+  $('v-otsikko').textContent=kirjautunut?`Tervetuloa, ${etu}!`:`Melkein valmista, ${etu}!`;
+  $('v-teksti').textContent=kirjautunut
+    ?(r==='tilaaja'?'Olet rekisteröitynyt tilaajaksi ja tietosi on tallennettu.':`Olet rekisteröitynyt työntekijäksi. Näytämme sinulle avoimet keikat ${meta.sade} säteellä paikkakunnalta ${meta.paikkakunta}.`)
+    :`Lähetimme vahvistuslinkin osoitteeseen ${t('email')}. Avaa linkki, niin tilisi aktivoituu ja pääset kirjautumaan.`;
+  $('v-demo').textContent=r==='tilaaja'?'Kokeile keikan julkaisua':'Katso esimerkkikeikat';
   $('v-demo').href=`index.html?rooli=${r}#kokeile`;
-  f.hidden=true;$('valmis').hidden=false;$('valmis').focus();
+  $('v-tili').textContent=kirjautunut?'Oma tili':'Kirjautumissivulle';
+  $('v-tili').href=kirjautunut?'oma-tili.html':'kirjaudu.html';
+  f.hidden=true;$('valmis').hidden=false;$('valmis').focus();Tili.paivitaNav();
 });
-$('v-uusi').addEventListener('click',e=>{e.preventDefault();f.reset();showRole();f.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));$('valmis').hidden=true;f.hidden=false;window.scrollTo(0,0)});
 }
 </script>
 </body>

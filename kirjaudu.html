@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirjaudu – Tsekkaaja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/lomake.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><i></i>Tsekkaaja</a>
+  <nav><a href="index.html#miten">Näin se toimii</a><a href="index.html#kokeile">Kokeile</a><a href="rekisteroidy.html">Rekisteröidy</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <div class="intro">
+    <h1>Kirjaudu sisään</h1>
+    <p>Kirjaudu sähköpostilla ja salasanalla, jotka annoit rekisteröityessäsi.</p>
+  </div>
+  <form class="panel kapea" id="kirjaudu" novalidate>
+    <label for="email">Sähköposti</label><input id="email" name="email" type="email" autocomplete="email" required><div class="err">Tarkista sähköpostiosoite.</div>
+    <label for="salasana">Salasana</label><input id="salasana" name="salasana" type="password" autocomplete="current-password" required><div class="err">Kirjoita salasanasi.</div>
+    <div class="err" id="e-palvelin" role="alert"></div>
+    <div class="ok" id="ilmoitus" role="status" hidden></div>
+    <div class="acts"><button class="pri" type="submit" id="laheta">Kirjaudu</button><button type="button" class="linkki" id="unohdin">Unohditko salasanan?</button></div>
+    <p class="note" style="margin-top:18px">Eikö sinulla ole vielä tiliä? <a href="rekisteroidy.html">Rekisteröidy</a></p>
+  </form>
+</div></main>
+
+<footer><div class="wrap"><span><b style="color:var(--ink)">Tsekkaaja</b> yhdistää tilaajat ja tekijät</span><a href="index.html" style="color:var(--ink)">Etusivulle</a></div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/tili.js"></script>
+<script>
+{
+const f=document.getElementById('kirjaudu'),$=id=>document.getElementById(id);
+const em=f.elements.email,pw=f.elements.salasana,virhe=$('e-palvelin'),ilm=$('ilmoitus');
+const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+function nayta(t){virhe.textContent=t;virhe.classList.toggle('on',!!t)}
+const seuraava=()=>{const n=new URLSearchParams(location.search).get('takaisin');return n&&/^[\w-]+\.html(#[\w-]*)?$/.test(n)?n:'oma-tili.html'};
+if(Tili.sb)Tili.sb.auth.getSession().then(({data})=>{if(data.session)location.replace(seuraava())});
+f.addEventListener('input',e=>e.target.removeAttribute('aria-invalid'));
+
+f.addEventListener('submit',async e=>{
+  e.preventDefault();nayta('');ilm.hidden=true;
+  const okE=emailOk(em.value),okP=pw.value.length>0;
+  em.setAttribute('aria-invalid',!okE);pw.setAttribute('aria-invalid',!okP);
+  if(!okE){em.focus();return}if(!okP){pw.focus();return}
+  if(!Tili.valmis){nayta('Kirjautuminen ei ole vielä käytössä: palvelun tietokantaa ei ole kytketty.');return}
+  const btn=$('laheta');btn.disabled=true;btn.textContent='Kirjaudutaan…';
+  let res;try{res=await Tili.sb.auth.signInWithPassword({email:em.value.trim(),password:pw.value})}catch(err){res={error:err}}
+  btn.disabled=false;btn.textContent='Kirjaudu';
+  if(res.error){nayta(Tili.suomeksi(res.error));pw.select();return}
+  location.href=seuraava();
+});
+
+$('unohdin').addEventListener('click',async()=>{
+  nayta('');ilm.hidden=true;
+  if(!emailOk(em.value)){em.setAttribute('aria-invalid',true);em.focus();nayta('Kirjoita ensin sähköpostiosoitteesi, niin lähetämme linkin salasanan vaihtoon.');return}
+  if(!Tili.valmis){nayta('Kirjautuminen ei ole vielä käytössä: palvelun tietokantaa ei ole kytketty.');return}
+  let res;try{res=await Tili.sb.auth.resetPasswordForEmail(em.value.trim(),{redirectTo:new URL('oma-tili.html',location.href).href})}catch(err){res={error:err}}
+  if(res.error){nayta(Tili.suomeksi(res.error));return}
+  ilm.textContent=`Jos osoitteella ${em.value.trim()} on tili, lähetimme siihen linkin salasanan vaihtoon.`;ilm.hidden=false;
+});
+}
+</script>
+</body>
+</html>

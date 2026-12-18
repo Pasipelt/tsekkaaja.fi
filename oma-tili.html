@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oma tili – Tsekkaaja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/lomake.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><i></i>Tsekkaaja</a>
+  <nav><a href="index.html#miten">Näin se toimii</a><a href="index.html#kokeile">Kokeile</a><a href="rekisteroidy.html">Rekisteröidy</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <div class="intro">
+    <h1 id="otsikko">Oma tili</h1>
+    <p id="alku">Ladataan…</p>
+  </div>
+
+  <section class="done kapea" id="ulkona" hidden>
+    <h2>Et ole kirjautunut</h2>
+    <p>Kirjaudu sisään nähdäksesi tilisi tiedot.</p>
+    <div class="cta"><a class="pri" href="kirjaudu.html">Kirjaudu</a><a href="rekisteroidy.html">Rekisteröidy</a></div>
+  </section>
+
+  <form class="panel kapea" id="uusisalasana" hidden novalidate>
+    <h2>Vaihda salasana</h2>
+    <label for="ss1">Uusi salasana <small>(vähintään 8 merkkiä)</small></label><input id="ss1" type="password" autocomplete="new-password" required><div class="err">Salasanan pitää olla vähintään 8 merkkiä.</div>
+    <label for="ss2">Uusi salasana uudelleen</label><input id="ss2" type="password" autocomplete="new-password" required><div class="err">Salasanat eivät täsmää.</div>
+    <div class="err" id="e-ss" role="alert"></div>
+    <div class="acts"><button class="pri" type="submit">Tallenna salasana</button></div>
+  </form>
+
+  <form class="panel" id="profiili" hidden novalidate>
+    <h2>Tietosi</h2>
+    <dl class="tiedot"><dt>Rooli</dt><dd id="p-rooli"></dd><dt>Sähköposti</dt><dd id="p-email"></dd><dt>Rekisteröitynyt</dt><dd id="p-luotu"></dd></dl>
+    <div class="row2">
+      <div><label for="nimi">Nimi</label><input id="nimi" name="nimi" autocomplete="name" required><div class="err">Kirjoita nimesi.</div></div>
+      <div><label for="puhelin">Puhelin</label><input id="puhelin" name="puhelin" type="tel" autocomplete="tel" required><div class="err">Tarkista puhelinnumero.</div></div>
+    </div>
+    <div class="only" data-for="tilaaja" hidden>
+      <div class="row2">
+        <div><label for="yritys">Yritys tai organisaatio</label><input id="yritys" name="yritys" autocomplete="organization"></div>
+        <div><label for="ytunnus">Y-tunnus</label><input id="ytunnus" name="ytunnus" placeholder="1234567-8"><div class="err">Y-tunnus on muotoa 1234567-8.</div></div>
+      </div>
+    </div>
+    <div class="only" data-for="tekija" hidden>
+      <div class="row2">
+        <div><label for="paikkakunta">Kotipaikkakunta</label><input id="paikkakunta" name="paikkakunta"><div class="err">Kerro paikkakuntasi.</div></div>
+        <div><label for="sade">Kuinka kauas voit liikkua?</label><select id="sade" name="sade"><option>10 km</option><option>25 km</option><option>50 km</option><option>100 km</option></select></div>
+      </div>
+      <label for="esittely">Esittely</label><textarea id="esittely" name="esittely"></textarea>
+    </div>
+    <div class="err" id="e-palvelin" role="alert"></div>
+    <div class="ok" id="tallennettu" role="status" hidden>Tiedot tallennettu.</div>
+    <div class="acts"><button class="pri" type="submit" id="tallenna">Tallenna muutokset</button><button type="button" id="ulos">Kirjaudu ulos</button></div>
+  </form>
+</div></main>
+
+<footer><div class="wrap"><span><b style="color:var(--ink)">Tsekkaaja</b> yhdistää tilaajat ja tekijät</span><a href="index.html" style="color:var(--ink)">Etusivulle</a></div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/tili.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),sb=Tili.sb;
+const p=$('profiili'),ss=$('uusisalasana');
+let rooli='',palautus=/type=recovery/.test(location.hash);
+
+function ulkona(){$('alku').textContent=Tili.valmis?'':'Kirjautuminen ei ole vielä käytössä: palvelun tietokantaa ei ole kytketty.';$('ulkona').hidden=!Tili.valmis;p.hidden=true}
+const checks={
+  nimi:v=>v.trim().length>=2,
+  puhelin:v=>/^\+?[\d\s-]{7,}$/.test(v.trim()),
+  paikkakunta:v=>rooli!=='tekija'||v.trim().length>=2,
+  ytunnus:v=>rooli!=='tilaaja'||!v.trim()||/^\d{7}-\d$/.test(v.trim())
+};
+
+async function lataa(session){
+  $('alku').textContent='Ladataan…';
+  const {data,error}=await sb.from('profiilit').select('*').eq('id',session.user.id).maybeSingle();
+  if(error||!data){$('alku').textContent=error?Tili.suomeksi(error):'Profiilia ei löytynyt. Ota yhteyttä ylläpitoon.';return}
+  rooli=data.rooli;
+  $('otsikko').textContent=`Hei, ${data.nimi.split(/\s+/)[0]}!`;
+  $('alku').textContent=rooli==='tilaaja'?'Olet kirjautunut tilaajana.':'Olet kirjautunut työntekijänä.';
+  $('p-rooli').textContent=rooli==='tilaaja'?'Tilaaja':'Työntekijä';
+  $('p-email').textContent=data.email;
+  $('p-luotu').textContent=new Date(data.luotu).toLocaleDateString('fi-FI');
+  for(const n of ['nimi','puhelin','yritys','ytunnus','paikkakunta','sade','esittely'])if(p.elements[n])p.elements[n].value=data[n]||(n==='sade'?'25 km':'');
+  p.querySelectorAll('.only').forEach(el=>el.hidden=el.dataset.for!==rooli);
+  p.hidden=false;$('ulkona').hidden=true;
+}
+
+async function alusta(){
+  if(!sb)return ulkona();
+  sb.auth.onAuthStateChange((ev,session)=>{
+    if(ev==='PASSWORD_RECOVERY'){palautus=true;ss.hidden=false;ss.querySelector('input').focus()}
+    if(ev==='SIGNED_OUT')ulkona();
+  });
+  const {data}=await sb.auth.getSession();
+  if(!data.session)return ulkona();
+  if(palautus)ss.hidden=false;
+  lataa(data.session);
+}
+alusta();
+
+p.addEventListener('input',e=>{e.target.removeAttribute('aria-invalid');$('tallennettu').hidden=true});
+p.addEventListener('submit',async e=>{
+  e.preventDefault();$('e-palvelin').classList.remove('on');
+  let first=null;
+  for(const n in checks){const el=p.elements[n],ok=checks[n](el.value);el.setAttribute('aria-invalid',!ok);if(!ok&&!first)first=el}
+  if(first){first.focus();return}
+  const v=n=>p.elements[n].value.trim();
+  const muutos={nimi:v('nimi'),puhelin:v('puhelin'),paivitetty:new Date().toISOString()};
+  if(rooli==='tilaaja')Object.assign(muutos,{yritys:v('yritys'),ytunnus:v('ytunnus')});
+  else Object.assign(muutos,{paikkakunta:v('paikkakunta'),sade:v('sade'),esittely:v('esittely')});
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session)return ulkona();
+  const btn=$('tallenna');btn.disabled=true;
+  const {error}=await sb.from('profiilit').update(muutos).eq('id',session.user.id);
+  btn.disabled=false;
+  if(error){$('e-palvelin').textContent=Tili.suomeksi(error);$('e-palvelin').classList.add('on');return}
+  $('tallennettu').hidden=false;
+});
+
+$('ulos').addEventListener('click',async()=>{await sb.auth.signOut();location.href='index.html'});
+
+ss.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const a=$('ss1'),b=$('ss2'),err=$('e-ss');err.classList.remove('on');
+  a.setAttribute('aria-invalid',a.value.length<8);b.setAttribute('aria-invalid',a.value!==b.value);
+  if(a.value.length<8){a.focus();return}if(a.value!==b.value){b.focus();return}
+  const {error}=await sb.auth.updateUser({password:a.value});
+  if(error){err.textContent=Tili.suomeksi(error);err.classList.add('on');return}
+  ss.innerHTML='<h2>Salasana vaihdettu</h2><p>Voit jatkossa kirjautua uudella salasanalla.</p>';
+  history.replaceState(null,'',location.pathname);
+});
+}
+</script>
+</body>
+</html>
