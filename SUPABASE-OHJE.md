@@ -11,6 +11,7 @@ Supabaseen. Ilmainen taso riittää alkuun. Käyttöönotto vie noin 10 minuutti
 ## 2. Luo taulu
 1. Vasemmalta **SQL Editor** > **New query**.
 2. Liitä tiedoston [`supabase/schema.sql`](supabase/schema.sql) koko sisältö ja paina **Run**.
+3. Tee sama tiedostolle [`supabase/keikat.sql`](supabase/keikat.sql) (keikat-taulu, sen RLS-säännöt ja oikeudet).
 
 ## 3. Kirjautumisen asetukset
 **Authentication** > **URL Configuration**:
@@ -39,3 +40,5 @@ Sieltä voit myös viedä listan CSV-tiedostona.
 - `rekisteroidy.html`: rekisteröityminen tilaajaksi tai työntekijäksi, salasanan kanssa.
 - `kirjaudu.html`: kirjautuminen ja "Unohditko salasanan?".
 - `oma-tili.html`: omien tietojen katselu ja muokkaus, uloskirjautuminen, salasanan vaihto.
+- `keikat.html`: tilaaja julkaisee keikkoja ja näkee omansa (voi perua avoimen keikan);
+  työntekijä näkee kaikki avoimet keikat. Julkaistut keikat näkyvät Table Editorissa taulussa `keikat`.

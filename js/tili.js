@@ -26,6 +26,7 @@
     document.querySelectorAll('a[data-tili]').forEach(a => {
       if (data.session) { a.textContent = 'Oma tili'; a.href = 'oma-tili.html'; }
     });
+    document.querySelectorAll('[data-kirjautunut]').forEach(el => { el.hidden = !data.session; });
   }
   document.addEventListener('DOMContentLoaded', paivitaNav);
 

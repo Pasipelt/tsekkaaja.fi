@@ -11,7 +11,7 @@
 <body>
 <header><div class="wrap">
   <a class="logo" href="index.html"><i></i>Tsekkaaja</a>
-  <nav><a href="index.html#miten">Näin se toimii</a><a href="index.html#kokeile">Kokeile</a><a href="rekisteroidy.html">Rekisteröidy</a></nav>
+  <nav><a href="index.html#miten">Näin se toimii</a><a href="keikat.html">Keikat</a></nav>
 </div></header>
 
 <main><div class="wrap">
@@ -33,6 +33,12 @@
     <div class="err" id="e-ss" role="alert"></div>
     <div class="acts"><button class="pri" type="submit">Tallenna salasana</button></div>
   </form>
+
+  <section class="done" id="keikkoihin" hidden style="border-left-color:var(--blue);margin-bottom:24px">
+    <h2 id="k-otsikko">Keikat</h2>
+    <p id="k-teksti"></p>
+    <div class="cta"><a class="pri" href="keikat.html" id="k-linkki">Siirry keikkoihin</a></div>
+  </section>
 
   <form class="panel" id="profiili" hidden novalidate>
     <h2>Tietosi</h2>
@@ -71,7 +77,7 @@ const $=id=>document.getElementById(id),sb=Tili.sb;
 const p=$('profiili'),ss=$('uusisalasana');
 let rooli='',palautus=/type=recovery/.test(location.hash);
 
-function ulkona(){$('alku').textContent=Tili.valmis?'':'Kirjautuminen ei ole vielä käytössä: palvelun tietokantaa ei ole kytketty.';$('ulkona').hidden=!Tili.valmis;p.hidden=true}
+function ulkona(){$('alku').textContent=Tili.valmis?'':'Kirjautuminen ei ole vielä käytössä: palvelun tietokantaa ei ole kytketty.';$('ulkona').hidden=!Tili.valmis;p.hidden=true;$('keikkoihin').hidden=true}
 const checks={
   nimi:v=>v.trim().length>=2,
   puhelin:v=>/^\+?[\d\s-]{7,}$/.test(v.trim()),
@@ -92,6 +98,10 @@ async function lataa(session){
   for(const n of ['nimi','puhelin','yritys','ytunnus','paikkakunta','sade','esittely'])if(p.elements[n])p.elements[n].value=data[n]||(n==='sade'?'25 km':'');
   p.querySelectorAll('.only').forEach(el=>el.hidden=el.dataset.for!==rooli);
   p.hidden=false;$('ulkona').hidden=true;
+  $('k-otsikko').textContent=rooli==='tilaaja'?'Luo keikka':'Avoimet keikat';
+  $('k-teksti').textContent=rooli==='tilaaja'?'Julkaise tarkistuskeikka ja seuraa omia keikkojasi.':'Katso, mitä keikkoja tilaajat ovat julkaisseet.';
+  $('k-linkki').textContent=rooli==='tilaaja'?'Luo uusi keikka':'Näytä avoimet keikat';
+  $('keikkoihin').hidden=false;
 }
 
 async function alusta(){
