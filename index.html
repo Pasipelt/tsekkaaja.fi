@@ -40,7 +40,7 @@ nav a.reg:hover{color:#fff;background:#c41e18}
 </style>
 <header><div class="wrap">
   <a class="logo" href="#alku"><i></i>Tsekkaaja</a>
-  <nav><a href="#miten">Näin se toimii</a><a href="#kokeile">Kokeile</a><a href="#kohteet">Käyttökohteet</a><a class="reg" href="rekisteroidy.html">Rekisteröidy</a></nav>
+  <nav><a href="#miten">Näin se toimii</a><a href="#kokeile">Kokeile</a><a href="#kohteet">Käyttökohteet</a><a href="kirjaudu.html" data-tili>Kirjaudu</a><a class="reg" href="rekisteroidy.html">Rekisteröidy</a></nav>
 </div></header>
 
 <style>
@@ -187,6 +187,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <footer><div class="wrap"><span><b style="color:var(--ink)">Tsekkaaja</b> yhdistää tilaajat ja tekijät</span><a href="#alku" style="color:var(--ink)">Takaisin ylös</a></div></footer>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="js/config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/tili.js"></script>
 <script>
 {
 const KEY='tsekkaaja-v1';
