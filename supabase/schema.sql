@@ -34,8 +34,12 @@ drop policy if exists "oma profiili muokkaus" on public.profiilit;
 create policy "oma profiili muokkaus" on public.profiilit
   for update to authenticated using (auth.uid() = id) with check (auth.uid() = id);
 
--- Roolia ei voi vaihtaa jälkikäteen selaimesta.
-revoke update on public.profiilit from authenticated;
+-- Oikeudet. Uusissa Supabase-projekteissa tauluille ei anneta oikeuksia automaattisesti,
+-- joten ne annetaan tässä. RLS rajaa silti näkyvyyden omaan riviin.
+grant usage on schema public to authenticated;
+revoke all on public.profiilit from anon, authenticated;
+grant select on public.profiilit to authenticated;
+-- Roolia, sähköpostia ja luontiaikaa ei voi muuttaa selaimesta.
 grant update (nimi, puhelin, yritys, ytunnus, kohteet, paikkakunta, sade,
   ajokortti, auto, ytunnus_tekija, esittely, paivitetty) on public.profiilit to authenticated;
 
