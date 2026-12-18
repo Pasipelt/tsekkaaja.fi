@@ -3,5 +3,5 @@
 // Anon-avain on tarkoitettu julkiseksi; tiedot suojataan tietokannan RLS-säännöillä (supabase/schema.sql).
 window.TSEKKAAJA_CONFIG = {
   SUPABASE_URL: 'https://udbgedmxysfphosucglb.supabase.co',
-  SUPABASE_ANON_KEY: ''  // pitkä merkkijono, joka alkaa 'eyJ...' tai 'sb_publishable_...'
+  SUPABASE_ANON_KEY: 'sb_publishable_xHy8ZTt8oKKm9CWXXAT-lw_GXLOAayx'
 };
